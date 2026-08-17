@@ -329,7 +329,7 @@
     }
 
     // camera follows the top of the tower
-    const target = Math.min(0, towerTopY() - 250);
+    const target = Math.min(0, towerTopY() - 300);
     cameraY += (target - cameraY) * 0.06;
   }
 
