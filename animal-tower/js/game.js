@@ -20,14 +20,14 @@
 
   const W = 520;                    // internal canvas resolution
   const H = 760;
-  const PLATFORM_W = 250;
+  const PLATFORM_W = 270;
   const PLATFORM_H = 30;
   const PLATFORM_TOP = 640;         // world y of the platform surface
   const KILL_Y = PLATFORM_TOP + 70; // below this = fallen off = game over
   const PPM = 45;                   // pixels per "meter" for the score
-  const SLOW_FALL = 2.1;            // guided descent speed (px / step)
-  const FAST_FALL = 8;
-  const DROP_SPEED = 13;
+  const SLOW_FALL = 1.5;            // guided descent speed (px / step)
+  const FAST_FALL = 7;
+  const DROP_SPEED = 10;
   const MOVE_SPEED = 4.2;
   const FINE_SPIN = 0.05;           // rad per frame while holding Q/E
   const CALM_SPEED = 0.45;          // below this a body counts as settled
@@ -123,9 +123,10 @@
   function buildAnimalBody(def, x, y) {
     const opts = () => ({
       density: def.density,
-      friction: 0.9,
-      frictionStatic: 1.1,
-      restitution: 0.02,
+      friction: 0.95,
+      frictionStatic: 1.4,
+      restitution: 0,
+      frictionAir: 0.015,   // a bit of damping so towers wobble less
     });
     const parts = def.fixtures.map(f => {
       if (f.type === 'rect') {
@@ -420,7 +421,7 @@
     // grass on top
     ctx.fillStyle = '#6fbf5e';
     ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(px, topY, PLATFORM_W, 9, { upperLeft: 8, upperRight: 8 });
+    if (ctx.roundRect) ctx.roundRect(px, topY, PLATFORM_W, 9, [8, 8, 0, 0]);
     else ctx.rect(px, topY, PLATFORM_W, 9);
     ctx.fill();
   }
