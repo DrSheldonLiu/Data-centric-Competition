@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Animal Tower — physics stacking game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐘</text></svg>">
+</head>
+<body>
+  <main class="layout">
+    <div class="stage">
+      <canvas id="game" width="520" height="760"></canvas>
+
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h1 id="overlay-title"></h1>
+          <div id="overlay-body"></div>
+          <button id="overlay-btn" class="primary"></button>
+        </div>
+      </div>
+
+      <div class="touch-controls">
+        <button id="btn-left" aria-label="Move left">&#8592;</button>
+        <button id="btn-rotate" aria-label="Rotate">&#8635;</button>
+        <button id="btn-down" aria-label="Fall faster">&#8595;</button>
+        <button id="btn-drop" aria-label="Drop" class="wide">DROP</button>
+        <button id="btn-right" aria-label="Move right">&#8594;</button>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <h1 class="title">Animal<br>Tower</h1>
+      <p class="tagline">A wobbly zoo, stacked sky-high</p>
+
+      <div class="card stats">
+        <div class="stat"><span class="label">Tower height</span><span id="stat-height" class="value">0.00 m</span></div>
+        <div class="stat"><span class="label">Score (settled)</span><span id="stat-score" class="value accent">0.00 m</span></div>
+        <div class="stat"><span class="label">Best ever</span><span id="stat-best" class="value">0.00 m</span></div>
+        <div class="stat"><span class="label">Animals placed</span><span id="stat-count" class="value">0</span></div>
+      </div>
+
+      <div class="card next">
+        <span class="label">Next animal</span>
+        <canvas id="preview" width="150" height="120"></canvas>
+        <span id="next-name" class="next-name"></span>
+      </div>
+
+      <div class="card help">
+        <span class="label">Controls</span>
+        <ul>
+          <li><b>&#8592; &#8594;</b> move</li>
+          <li><b>&#8593;</b> rotate 45&deg;</li>
+          <li><b>Q / E</b> fine tilt</li>
+          <li><b>&#8595;</b> fall faster</li>
+          <li><b>Space</b> hard drop</li>
+          <li><b>R</b> restart &nbsp; <b>M</b> mute</li>
+        </ul>
+      </div>
+
+      <div class="buttons">
+        <button id="btn-restart">&#8634; Restart</button>
+        <button id="btn-mute">&#128266; Sound on</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="lib/matter.min.js"></script>
+  <script src="js/animals.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
